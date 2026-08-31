@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Casa | Nutrição & Cuidado Pet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0d0f12;
+      --card-bg: #161a20;
+      --baby-blue: #89cff0;
+      --baby-blue-hover: #b0e0e6;
+      --text-light: #f4f6f8;
+      --text-muted: #a0aab5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* Header e Navegação */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      background: rgba(13, 15, 18, 0.95);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(137, 207, 240, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-light);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--baby-blue);
+    }
+
+    /* Microinteração de Botão com Efeito Glow */
+    .btn-whatsapp {
+      background: var(--baby-blue);
+      color: var(--bg-dark);
+      padding: 0.8rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 0 15px rgba(137, 207, 240, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: var(--baby-blue-hover);
+      box-shadow: 0 0 25px rgba(137, 207, 240, 0.6);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      background: radial-gradient(circle at 80% 20%, rgba(137, 207, 240, 0.15) 0%, transparent 50%);
+    }
+
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 span {
+      color: var(--baby-blue);
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-img-wrapper {
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      border-radius: 20px;
+      border: 2px solid var(--baby-blue);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      transition: transform 0.5s ease;
+    }
+
+    .hero-img-wrapper:hover .hero-img {
+      transform: scale(1.02);
+    }
+
+    /* Microinteração: Card Flutuante */
+    .floating-card {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--card-bg);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--baby-blue);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Acesso Rápido / Praticidade */
+    .quick-access {
+      padding: 4rem 5%;
+      background: var(--card-bg);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-title span {
+      color: var(--baby-blue);
+    }
+
+    .grid-fast {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .fast-card {
+      background: var(--bg-dark);
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .fast-card:hover {
+      border-color: var(--baby-blue);
+      transform: translateY(-8px);
+    }
+
+    .fast-card i {
+      font-size: 2.5rem;
+      color: var(--baby-blue);
+      margin-bottom: 1rem;
+    }
+
+    /* Seção de Cuidados & Higiene */
+    .care-section {
+      padding: 6rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .care-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(137, 207, 240, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .care-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .care-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .care-content {
+      padding: 1.5rem;
+    }
+
+    .care-content h3 {
+      color: var(--baby-blue);
+      margin-bottom: 0.8rem;
+    }
+
+    .care-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* WhatsApp Flutuante */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      z-index: 1000;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      .floating-card {
+        left: 50%;
+        transform: translateX(-50%);
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Agro <span>Casa</span></div>
+    <a href="https://wa.me/5514981286041?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" class="btn-whatsapp">
+      <i class="fa-brands fa-whatsapp"></i> Peça pelo WhatsApp
+    </a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>O melhor em <span>nutrição e carinho</span> para o seu pet.</h1>
+        <p>Rações selecionadas, artigos de higiene e tudo o que seu melhor amigo precisa, entregue na sua porta com total praticidade.</p>
+        <a href="https://wa.me/5514981286041?text=Olá!%20Gostaria%20de%20consultar%20as%20rações%20disponíveis." target="_blank" class="btn-whatsapp">
+          <i class="fa-solid fa-cart-shopping"></i> Fazer Pedido Rápido
+        </a>
+      </div>
+      <div class="hero-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=800" alt="Cachorro limpo e saudável" class="hero-img">
+        <div class="floating-card">
+          <p><i class="fa-solid fa-truck-fast" style="color: var(--baby-blue);"></i> <strong>Entrega Rápida</strong> na sua região!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-access">
+    <h2 class="section-title">Atendimento <span>Prático & Rápido</span></h2>
+    <div class="grid-fast">
+      <a href="https://wa.me/5514981286041?text=Olá!%20Preciso%20de%20ajuda%20para%20escolher%20a%20ração%20ideal." target="_blank" class="fast-card">
+        <i class="fa-solid fa-bowl-food"></i>
+        <h3>Escolher Ração</h3>
+        <p>Encontre a nutrição ideal para o porte e idade do seu pet.</p>
+      </a>
+      <a href="https://wa.me/5514981286041?text=Olá!%20Quero%20saber%20mais%20sobre%20os%20produtos%20de%20higiene." target="_blank" class="fast-card">
+        <i class="fa-solid fa-shower"></i>
+        <h3>Higiene & Banho</h3>
+        <p>Shampoos, escovas e produtos para manter seu cão cheiroso.</p>
+      </a>
+      <a href="https://wa.me/5514981286041?text=Olá!%20Gostaria%20de%20ver%20os%20acessórios%20e%20petiscos." target="_blank" class="fast-card">
+        <i class="fa-solid fa-bone"></i>
+        <h3>Petiscos & Mimos</h3>
+        <p>Agrados de alta qualidade para recompensar seu parceiro.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="care-section">
+    <h2 class="section-title">Saúde começa com <span>Cuidado & Limpeza</span></h2>
+    <div class="care-grid">
+      
+      <div class="care-card">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=600" alt="Cão limpo e bem cuidado">
+        <div class="care-content">
+          <h3>Pelo Limpo, Pet Protegido</h3>
+          <p>A higiene regular previne pulgas, carrapatos e infecções de pele. Um banho em dia é garantia de bem-estar e vitalidade.</p>
+        </div>
+      </div>
+
+      <div class="care-card">
+        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&q=80&w=600" alt="Cachorro feliz após o banho">
+        <div class="care-content">
+          <h3>Escovação e Conforto</h3>
+          <p>Remover pelos mortos ajuda na ventilação da pele e evita nós dolorosos, mantendo a pelagem sempre brilhante e macia.</p>
+        </div>
+      </div>
+
+      <div class="care-card">
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=600" alt="Cão saudável sorrindo">
+        <div class="care-content">
+          <h3>Amor em Forma de Cuidado</h3>
+          <p>Manter as patas e orelhas limpas previne alergias e torna a convivência dentro de casa muito mais agradável e segura.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <a href="https://wa.me/5514981286041?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <p>&copy; 2026 Agro Casa. Todos os direitos reservados. | Contato: (14) 98128-6041</p>
+  </footer>
+
+</body>
+</html>
